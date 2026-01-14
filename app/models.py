@@ -16,17 +16,16 @@ class Book(BaseModel):
     author = models.ForeignKey(Author,on_delete=models.CASCADE,related_name="books")
     year = models.IntegerField()
     
-    class Meta:
-        indexes=[
-            models.Index(fields=['title'])
-        ]
-    def __str__(self):
-        print(self)
-    def save(self,*args,**kwargs):
+    # class Meta:
+    #     indexes=[
+    #         models.Index(fields=['title'])
+    #     ]
+    # def __str__(self):
+    #     print(self)
+    # def save(self,*args,**kwargs):
         
         
         
 class User(BaseModel):
     first_name = models.CharField(max_length=100)
-    books = models.ManyToManyField(Book)
 

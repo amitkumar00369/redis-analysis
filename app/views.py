@@ -2,7 +2,7 @@ from django.shortcuts import render
 from rest_framework import status
 from rest_framework.views import APIView
 from rest_framework.response import Response
-from .models import Author,Book
+from .models import Author,Book, User
 from .serializers import BookSerializer, AuthorSerializer
 
 
@@ -37,5 +37,16 @@ class getAuthors(APIView):
         data = AuthorSerializer(authors,many=True).data
 
         return Response(data,status=status.HTTP_200_OK)
+    
+class CreateUser(APIView):
+    def post(self,request):
+        data = request.data
+        createData = {
+            "first_name":data['name']
+        }
+        User.objects.create(**createData)
+        return Response({
+            "message":"ok"
+        })
 
 
