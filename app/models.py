@@ -27,5 +27,5 @@ class Book(BaseModel):
         
         
 class User(BaseModel):
-    first_name = models.CharField(max_length=100)
+    first_name = models.CharField(max_length=100,null=True)
 

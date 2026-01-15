@@ -11,8 +11,6 @@ def test_pre_save(sender, instance, **kwargs):
     print("====== PRE_SAVE SIGNAL ======")
 
     print("Sender:", sender)
-    if(instance.id is None):
-         raise ValidationError("first_name is required")
 
     print("\n--- Instance fields BEFORE save ---")
     for field in instance._meta.fields:
